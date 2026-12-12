@@ -1,0 +1,122 @@
+.wrap {
+  --num: 52px;
+  position: relative;
+}
+
+.steps {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(1rem, 2.5vw, 2rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Linha que se desenha (scaleX controlado pela rolagem via --draw) */
+.track {
+  position: absolute;
+  top: calc(var(--num) / 2);
+  left: calc(var(--num) / 2);
+  right: 0;
+  height: 2px;
+  background: #d6d9de;
+}
+
+.line {
+  position: absolute;
+  inset: 0;
+  background: var(--red);
+  transform-origin: left;
+  transform: scaleX(var(--draw, 1));
+}
+
+.step {
+  position: relative;
+  padding: 0 0 1.5rem;
+}
+
+.num {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: var(--num);
+  height: var(--num);
+  border: 2px solid var(--red);
+  border-radius: 50%;
+  background: var(--white);
+  overflow: hidden;
+}
+
+.numFill {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: var(--red);
+}
+
+.numText {
+  position: relative;
+  font-stretch: 70%;
+  font-weight: 800;
+  font-size: 1.15rem;
+}
+
+.kicker {
+  margin-top: 1.5rem;
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--red-dark);
+}
+
+.title {
+  margin-top: 0.5rem;
+  font-size: var(--fs-lg);
+  color: var(--navy);
+}
+
+.text {
+  margin-top: 0.75rem;
+  color: var(--muted);
+  font-size: var(--fs-sm);
+  line-height: 1.6;
+  max-width: 22rem;
+}
+
+@media (max-width: 899px) {
+  .steps {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .track {
+    top: calc(var(--num) / 2);
+    bottom: 0;
+    left: calc(var(--num) / 2 - 1px);
+    right: auto;
+    width: 2px;
+    height: auto;
+  }
+
+  .line {
+    transform-origin: top;
+    transform: scaleY(var(--draw, 1));
+  }
+
+  .step {
+    display: grid;
+    grid-template-columns: var(--num) 1fr;
+    column-gap: 1.25rem;
+    padding-bottom: 2rem;
+  }
+
+  .num {
+    grid-row: 1 / span 3;
+  }
+
+  .kicker {
+    margin-top: 0.25rem;
+  }
+}

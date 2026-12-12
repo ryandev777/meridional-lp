@@ -1,5 +1,5 @@
 import type { LucideIcon } from 'lucide-react'
-import { Headset, LayoutGrid, MapPin, Presentation, Users } from 'lucide-react'
+import { Headset, LayoutGrid, MapPin, Presentation, Snowflake, Users } from 'lucide-react'
 
 export interface Feature {
   icon: LucideIcon
@@ -40,4 +40,11 @@ export const aboutHighlights = [
   'Estrutura completa para treinamentos e convenções',
   'Equipe especializada em eventos corporativos',
   'Localização estratégica e de fácil acesso',
+]
+
+/** Três pilares do Sobre — resumo do que já está em `features` e `aboutHighlights` */
+export const aboutPillars: Feature[] = [
+  { icon: Snowflake, title: 'Conforto', text: 'Ambientes climatizados e confortáveis.' },
+  { icon: Headset, title: 'Agilidade', text: 'Resposta rápida do primeiro contato até o dia do evento.' },
+  { icon: MapPin, title: 'Localização', text: 'Na Aldeota, com acesso fácil de qualquer ponto de Fortaleza.' },
 ]

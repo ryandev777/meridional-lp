@@ -1,6 +1,6 @@
 .section {
   padding-block: var(--section-y);
-  background: var(--white);
+  background: var(--paper);
   overflow: hidden;
 }
 
@@ -53,26 +53,81 @@
   font-size: 1.12rem;
 }
 
-.checks {
-  margin: 2rem 0 2.25rem;
-  padding: 0;
-  list-style: none;
-  display: grid;
-  gap: 0.85rem;
+.seal {
+  position: absolute;
+  left: 22%;
+  top: 58%;
+  z-index: 2;
 }
 
-.checks li {
+.signature {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   gap: 0.75rem;
-  font-weight: 500;
-  color: var(--ink);
+  margin-top: 2rem;
+  font-stretch: 85%;
+  font-weight: 700;
+  font-size: var(--fs-md);
+  color: var(--navy);
 }
 
-.checks svg {
-  flex: none;
-  margin-top: 0.2rem;
+.signatureIcon {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--red);
+  color: var(--white);
+}
+
+/* 3 pilares em colunas separadas por fio */
+.pillars {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 2.25rem 0 0;
+  padding: 1.75rem 0 0;
+  list-style: none;
+  border-top: 1px solid #d6d9de;
+}
+
+.pillars li {
+  padding-right: 1.25rem;
+}
+
+.pillars li + li {
+  padding-left: 1.25rem;
+  border-left: 1px solid #d6d9de;
+}
+
+.pillars svg {
   color: var(--red);
+}
+
+.pillars h3 {
+  margin-top: 0.85rem;
+  font-size: 1.35rem;
+  color: var(--navy);
+}
+
+.pillars p {
+  margin-top: 0.4rem;
+  font-size: var(--fs-sm);
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.booking {
+  margin-top: clamp(4.5rem, 9vw, 7rem);
+}
+
+.bookingHead {
+  margin-bottom: clamp(2rem, 4vw, 3rem);
+}
+
+.bookingTitle {
+  font-size: var(--fs-xl);
+  color: var(--navy);
 }
 
 .stats {
@@ -91,7 +146,7 @@
 
 .stats > div + div {
   padding-left: 1.5rem;
-  border-left: 1px solid var(--line);
+  border-left: 1px solid #d6d9de;
 }
 
 .stats dt {
@@ -109,12 +164,26 @@
   font-variant-numeric: tabular-nums;
 }
 
-@media (max-width: 900px) {
+@media (max-width: 899px) {
   .grid {
     grid-template-columns: 1fr;
   }
   .media {
     max-width: 560px;
+  }
+  .seal > div {
+    width: 104px;
+  }
+}
+
+@media (max-width: 560px) {
+  .pillars {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+  .pillars li + li {
+    padding-left: 0;
+    border-left: 0;
   }
 }
 

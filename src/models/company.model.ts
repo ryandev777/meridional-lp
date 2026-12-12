@@ -2,6 +2,8 @@ export const company = {
   name: 'Meridional Convenções Center',
   shortName: 'Meridional',
   tagline: 'Ambientes preparados para treinamentos, palestras, workshops e convenções corporativas.',
+  // TODO: confirmar com o cliente que o Meridional está na Aldeota desde o início (o site atual só diz "+25 anos de mercado")
+  signature: 'Na Aldeota há mais de 25 anos.',
   address: 'Av. Santos Dumont, 779 – Aldeota, Fortaleza – CE',
   mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Av.+Santos+Dumont+779+Aldeota+Fortaleza',
   mapsEmbed:
