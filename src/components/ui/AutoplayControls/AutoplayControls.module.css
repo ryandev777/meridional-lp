@@ -1,0 +1,80 @@
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.toggle {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+  transition:
+    background-color 0.2s,
+    color 0.2s;
+}
+
+.bars {
+  display: flex;
+  flex: 1;
+  gap: 6px;
+}
+
+.bar {
+  flex: 1;
+  min-width: 0;
+  /* área de toque maior que a barra visível */
+  padding: 10px 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+span.bar {
+  cursor: default;
+}
+
+.track {
+  display: block;
+  height: 3px;
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.fill {
+  display: block;
+  height: 100%;
+  background: var(--red);
+  transform-origin: left;
+}
+
+.dark {
+  color: rgba(255, 255, 255, 0.75);
+}
+.dark .track {
+  background: rgba(255, 255, 255, 0.16);
+}
+.dark .toggle:hover {
+  background: var(--white);
+  color: var(--navy);
+}
+
+.light {
+  color: var(--ink);
+}
+.light .track {
+  background: var(--line);
+}
+.light .toggle:hover {
+  background: var(--navy);
+  color: var(--white);
+}
+
+.bar:hover .track {
+  filter: brightness(1.5);
+}

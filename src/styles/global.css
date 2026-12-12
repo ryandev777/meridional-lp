@@ -8,6 +8,8 @@
   --navy-deep: #080d16;
   --red: #e2222b;
   --red-dark: #b81920;
+  /* Vermelho clareado para texto pequeno sobre navy (contraste AA) */
+  --red-on-dark: #ff6a6f;
   --ink: #232a35;
   --muted: #666f7d;
   --muted-on-dark: #9aa3b2;
@@ -15,6 +17,7 @@
   --white: #ffffff;
   --line: #e4e6ea;
   --line-dark: rgba(255, 255, 255, 0.1);
+  --navy-gradient: radial-gradient(120% 90% at 80% 0%, #17233a 0%, var(--navy) 55%, var(--navy-deep) 100%);
   --whatsapp: #25d366;
 
   /* Tipografia — uma família, dois papéis pela largura */
@@ -151,4 +154,10 @@ textarea {
 
 .skip-link:focus {
   top: 1rem;
+}
+
+/* Palavra de destaque nos títulos: <h2>Texto <em>destaque</em></h2> */
+:where(h1, h2, h3) em {
+  font-style: normal;
+  color: var(--red);
 }
