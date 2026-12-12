@@ -1,7 +1,8 @@
 import { motion } from 'motion/react'
-import type { ReactNode } from 'react'
+import { useRef, type ReactNode } from 'react'
 import Button from '@/components/ui/Button/Button'
 import ParticleField from '@/components/ui/ParticleField/ParticleField'
+import BrandLogo3D from '@/components/ui/BrandLogo3D/BrandLogo3D'
 import styles from './Hero.module.css'
 
 const ease = [0.22, 1, 0.36, 1] as const
@@ -18,8 +19,10 @@ const headline: ReactNode[] = [
 const T = { rule: 0.1, lines: 0.3, lineStep: 0.12, text: 0.8, ctas: 0.95, object: 1.1 }
 
 export default function Hero() {
+  const ref = useRef<HTMLElement>(null)
+
   return (
-    <section id="topo" className={styles.hero} aria-labelledby="hero-title">
+    <section id="topo" ref={ref} className={styles.hero} aria-labelledby="hero-title">
       <ParticleField />
       <div className={styles.vignette} aria-hidden="true" />
 
@@ -73,22 +76,9 @@ export default function Hero() {
           </motion.div>
         </div>
 
-        {/* Logo oficial (símbolo + nome), só com a entrada — sem loop */}
-        <motion.div
-          className={styles.object}
-          initial={{ opacity: 0, y: 24 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1.1, ease, delay: T.object }}
-        >
-          <img
-            className={styles.brand}
-            src="/imgs/logo-meridional.png"
-            alt=""
-            width={652}
-            height={371}
-            decoding="async"
-          />
-        </motion.div>
+        <div className={styles.object}>
+          <BrandLogo3D areaRef={ref} delay={T.object} />
+        </div>
       </div>
     </section>
   )

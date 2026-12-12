@@ -83,11 +83,6 @@
   pointer-events: none;
 }
 
-.brand {
-  position: relative;
-  width: min(100%, 420px);
-  height: auto;
-}
 
 @media (max-width: 899px) {
   .hero {
@@ -97,9 +92,12 @@
   .grid {
     grid-template-columns: 1fr;
   }
-  /* no mobile a logo já está no header */
   .object {
-    display: none;
+    order: -1;
+    justify-items: start;
+  }
+  .object > div {
+    width: min(70%, 260px);
   }
 }
 
