@@ -74,6 +74,19 @@
   place-items: center;
 }
 
+/* mesma caixa do canvas 3D, para nada pular quando ele carrega */
+.staticLogo {
+  display: grid;
+  place-items: center;
+  width: min(100%, 560px);
+  aspect-ratio: 5 / 4;
+}
+
+.staticLogo img {
+  width: 88%;
+  height: auto;
+}
+
 /* brilho vermelho suave atrás da logo */
 .object::before {
   content: '';
@@ -97,7 +110,7 @@
     justify-items: start;
   }
   .object > div {
-    width: min(70%, 260px);
+    width: min(80%, 300px);
   }
 }
 

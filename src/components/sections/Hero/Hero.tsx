@@ -1,11 +1,14 @@
 import { motion } from 'motion/react'
-import { useRef, type ReactNode } from 'react'
+import { lazy, Suspense, useRef, type ReactNode } from 'react'
+import { hasWebGL } from '@/services/webgl.service'
 import Button from '@/components/ui/Button/Button'
 import ParticleField from '@/components/ui/ParticleField/ParticleField'
-import BrandLogo3D from '@/components/ui/BrandLogo3D/BrandLogo3D'
 import styles from './Hero.module.css'
 
 const ease = [0.22, 1, 0.36, 1] as const
+
+/* three.js vai num chunk separado, carregado só quando o hero monta */
+const Logo3D = lazy(() => import('@/components/ui/Logo3D/Logo3D'))
 
 const headline: ReactNode[] = [
   'O endereço certo',
@@ -77,9 +80,24 @@ export default function Hero() {
         </div>
 
         <div className={styles.object}>
-          <BrandLogo3D areaRef={ref} delay={T.object} />
+          {hasWebGL() ? (
+            <Suspense fallback={<StaticLogo />}>
+              <Logo3D areaRef={ref} delay={T.object} />
+            </Suspense>
+          ) : (
+            <StaticLogo />
+          )}
         </div>
       </div>
     </section>
+  )
+}
+
+/** Logo oficial parada: enquanto o 3D carrega e quando não há WebGL */
+function StaticLogo() {
+  return (
+    <div className={styles.staticLogo} aria-hidden="true">
+      <img src="/imgs/logo-meridional.png" alt="" width={652} height={371} />
+    </div>
   )
 }

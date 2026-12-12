@@ -25,7 +25,7 @@ src/
 │   ├── layout/    #   Header, Footer
 │   ├── sections/  #   Seções da página, na ordem: Hero, RoomShowcase, About, ValueProposition,
 │   │              #   EventFormats, Structure, Challenges, ProposalForm
-│   ├── ui/        #   Peças reutilizáveis (Button, LeadForm, BrandLogo3D, SeatingDiagram…)
+│   ├── ui/        #   Peças reutilizáveis (Button, LeadForm, Logo3D em WebGL, SeatingDiagram…)
 │   └── icons/     #   Ícones de marca (WhatsApp, Instagram, Facebook)
 ├── pages/         # Apenas telas — monta as seções (Home)
 └── styles/        # Tokens de design e CSS global
