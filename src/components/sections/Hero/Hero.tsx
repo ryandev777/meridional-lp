@@ -93,11 +93,11 @@ export default function Hero() {
   )
 }
 
-/** Logo oficial parada: enquanto o 3D carrega e quando não há WebGL */
+/** Logo parada: enquanto o 3D carrega e quando não há WebGL */
 function StaticLogo() {
   return (
     <div className={styles.staticLogo} aria-hidden="true">
-      <img src="/imgs/logo-meridional.png" alt="" width={652} height={371} />
+      <img src="/brand/meridional-stacked.svg" alt="" width={368} height={334} />
     </div>
   )
 }

@@ -1,23 +1,25 @@
 .wrap {
   position: relative;
-  width: min(100%, 560px);
-  aspect-ratio: 5 / 4;
+  width: min(100%, 600px);
+  aspect-ratio: 1;
 }
 
 .canvas {
   position: absolute !important;
   inset: 0;
+  /* o dedo gira o emblema na horizontal; na vertical a página continua rolando */
+  touch-action: pan-y;
 }
 
 .fallback {
   position: absolute;
-  left: 6%;
-  top: 50%;
-  /* mesma largura do objeto 3D na pose final (4.4 de 5 unidades visíveis) */
-  width: 88%;
-  height: auto;
-  translate: 0 -50%;
-  /* rápido: o 3D repousa de lado, e um crossfade longo com a logo plana parece imagem dupla */
+  left: 7.5%;
+  top: 7.5%;
+  /* mesmo tamanho da logo 3D (~85% do canvas) */
+  width: 85%;
+  height: 85%;
+  object-fit: contain;
+  /* rápido: um crossfade longo com o emblema plano parece imagem dupla */
   transition: opacity 0.2s;
   pointer-events: none;
 }
