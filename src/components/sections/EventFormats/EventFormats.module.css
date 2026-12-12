@@ -1,0 +1,272 @@
+.section {
+  position: relative;
+  background: var(--navy-2);
+  color: var(--white);
+}
+
+/* ---------- Desktop: pinado ---------- */
+
+.pinned {
+  height: calc(var(--n) * 100vh);
+}
+
+.pinned .sticky {
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  height: 100svh;
+  padding-top: calc(var(--header-h) + clamp(1rem, 3vh, 2.5rem));
+  overflow: hidden;
+}
+
+.head {
+  position: relative;
+  z-index: 1;
+}
+
+.title {
+  font-size: var(--fs-xl);
+  max-width: 22ch;
+}
+
+.track {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+}
+
+.pinned .track {
+  width: calc(var(--n) * 100%);
+}
+
+.panel {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex: 0 0 calc(100% / var(--n));
+  min-width: 0;
+  padding-bottom: 4.5rem;
+}
+
+.word {
+  position: absolute;
+  left: 2vw;
+  bottom: 3vh;
+  font-stretch: 62%;
+  font-weight: 800;
+  font-size: clamp(6rem, 17vw, 18rem);
+  line-height: 0.8;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.09);
+  pointer-events: none;
+  user-select: none;
+}
+
+.panelGrid {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 2rem clamp(2.5rem, 6vw, 6rem);
+}
+
+.illustration {
+  max-width: 560px;
+}
+
+.illustration svg {
+  max-height: 54vh;
+}
+
+.kicker {
+  color: var(--red-on-dark);
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.panelTitle {
+  margin-top: 0.75rem;
+  font-size: clamp(1.8rem, 1.1rem + 2.2vw, 3rem);
+}
+
+.text {
+  max-width: 32rem;
+  margin-top: 1rem;
+  color: var(--muted-on-dark);
+}
+
+.checklist {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.6rem 1.5rem;
+  margin: 1.5rem 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--fs-sm);
+  font-weight: 500;
+}
+
+.checklist li {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.checklist svg {
+  flex: none;
+  color: var(--red);
+}
+
+.rooms {
+  margin-top: 1.75rem;
+}
+
+.roomsLabel {
+  display: block;
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted-on-dark);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.6rem;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 40px;
+  padding: 0.4rem 0.85rem;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--white);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color 0.2s,
+    border-color 0.2s,
+    color 0.2s;
+}
+
+.chip:hover {
+  background: var(--white);
+  border-color: var(--white);
+  color: var(--navy);
+}
+
+.gem {
+  width: 9px;
+  height: 9px;
+  background: var(--gem);
+  rotate: 45deg;
+  border-radius: 2px;
+}
+
+.chipCap {
+  font-weight: 400;
+  opacity: 0.65;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Indicador fixo no canto inferior esquerdo */
+.indicator {
+  position: absolute;
+  left: max(var(--gutter), calc((100% - var(--container)) / 2 + var(--gutter)));
+  bottom: 1.75rem;
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted-on-dark);
+}
+
+.indicator strong {
+  color: var(--white);
+  font-variant-numeric: tabular-nums;
+}
+
+.indicatorBar {
+  width: 140px;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.indicatorBar span {
+  display: block;
+  height: 100%;
+  background: var(--red);
+  transform-origin: left;
+}
+
+/* ---------- Mobile: painéis empilhados, sem pin ---------- */
+
+.section:not(.pinned) .sticky {
+  padding-block: var(--section-y);
+}
+
+.section:not(.pinned) .track {
+  flex-direction: column;
+  margin-top: 2rem;
+}
+
+.section:not(.pinned) .panel {
+  padding-block: 2.5rem;
+  overflow: hidden;
+  border-top: 1px solid var(--line-dark);
+}
+
+.section:not(.pinned) .word {
+  top: 1.5rem;
+  bottom: auto;
+  font-size: 22vw;
+}
+
+@media (max-width: 899px) {
+  .panelGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .illustration {
+    max-width: 420px;
+  }
+}
+
+@media (max-width: 480px) {
+  .checklist {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Telas baixas: ilustração menor para caber tudo no pin */
+@media (min-width: 900px) and (max-height: 760px) {
+  .illustration svg {
+    max-height: 44vh;
+  }
+  .panelTitle {
+    font-size: clamp(1.6rem, 1rem + 1.6vw, 2.3rem);
+  }
+  .text {
+    font-size: var(--fs-sm);
+  }
+  .checklist,
+  .rooms {
+    margin-top: 1rem;
+  }
+}

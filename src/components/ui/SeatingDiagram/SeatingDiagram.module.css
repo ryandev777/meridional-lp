@@ -1,0 +1,33 @@
+.svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.room {
+  fill: rgba(255, 255, 255, 0.025);
+  stroke: rgba(255, 255, 255, 0.16);
+  stroke-width: 1.5;
+  stroke-dasharray: 4 6;
+}
+
+.seat {
+  fill: rgba(255, 255, 255, 0.88);
+}
+
+.table {
+  fill: rgba(255, 255, 255, 0.14);
+  stroke: rgba(255, 255, 255, 0.28);
+  stroke-width: 1;
+}
+
+.stage {
+  fill: rgba(226, 34, 43, 0.18);
+  stroke: var(--red);
+  stroke-width: 1.5;
+}
+
+.accent {
+  fill: var(--red);
+}

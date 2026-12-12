@@ -1,10 +1,11 @@
 import { AnimatePresence, motion } from 'motion/react'
 import { Users } from 'lucide-react'
-import { useRef } from 'react'
+import { useCallback, useRef } from 'react'
 import { rooms, type Room } from '@/models/room.model'
 import { useAutoplay } from '@/controllers/useAutoplay'
 import { MOBILE_QUERY, REDUCED_MOTION_QUERY, useMediaQuery } from '@/controllers/useMediaQuery'
 import { useScrollSnapSync } from '@/controllers/useScrollSnapSync'
+import { useRoomRequests } from '@/controllers/roomRequest'
 import { roomProposalMessage, whatsappLink } from '@/services/whatsapp.service'
 import AutoplayControls from '@/components/ui/AutoplayControls/AutoplayControls'
 import Button from '@/components/ui/Button/Button'
@@ -29,13 +30,27 @@ export default function RoomShowcase() {
 
   const room = rooms[index]
 
-  const showRoom = (r: Room) => {
-    setIndex(rooms.indexOf(r))
-    ref.current?.scrollIntoView({
-      block: 'start',
-      behavior: window.matchMedia(REDUCED_MOTION_QUERY).matches ? 'auto' : 'smooth',
-    })
-  }
+  const showRoom = useCallback(
+    (r: Room) => {
+      setIndex(rooms.indexOf(r))
+      ref.current?.scrollIntoView({
+        block: 'start',
+        behavior: window.matchMedia(REDUCED_MOTION_QUERY).matches ? 'auto' : 'smooth',
+      })
+    },
+    [setIndex, ref],
+  )
+
+  // chips de outras seções (ex.: tipos de evento) abrem a sala aqui
+  useRoomRequests(
+    useCallback(
+      (id) => {
+        const r = rooms.find((x) => x.id === id)
+        if (r) showRoom(r)
+      },
+      [showRoom],
+    ),
+  )
 
   return (
     <section id="salas" className={styles.section} aria-labelledby="salas-title">
