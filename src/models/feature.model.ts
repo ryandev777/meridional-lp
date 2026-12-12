@@ -35,14 +35,7 @@ export const features: Feature[] = [
   },
 ]
 
-export const aboutHighlights = [
-  'Ambientes climatizados e confortáveis',
-  'Estrutura completa para treinamentos e convenções',
-  'Equipe especializada em eventos corporativos',
-  'Localização estratégica e de fácil acesso',
-]
-
-/** Três pilares do Sobre — resumo do que já está em `features` e `aboutHighlights` */
+/** Três pilares do Sobre — resumo do que já está em `features` e no texto do site */
 export const aboutPillars: Feature[] = [
   { icon: Snowflake, title: 'Conforto', text: 'Ambientes climatizados e confortáveis.' },
   { icon: Headset, title: 'Agilidade', text: 'Resposta rápida do primeiro contato até o dia do evento.' },

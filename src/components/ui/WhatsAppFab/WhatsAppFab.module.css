@@ -7,13 +7,20 @@
   align-items: center;
   gap: 0;
   height: 60px;
+  min-width: 60px;
   padding: 0 16px;
-  border-radius: 999px;
+  /* quadrado-arredondado */
+  border-radius: 16px;
   background: var(--whatsapp);
   color: #06301a;
   text-decoration: none;
   font-weight: 600;
   box-shadow: 0 14px 30px -10px rgba(8, 13, 22, 0.55);
+  transition: transform 0.25s var(--ease-out);
+}
+
+.fab:hover {
+  transform: translateY(-2px);
 }
 
 .label {
