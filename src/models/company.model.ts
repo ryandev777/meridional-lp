@@ -6,14 +6,13 @@ export const company = {
   signature: 'Na Aldeota há mais de 25 anos.',
   address: 'Av. Santos Dumont, 779 – Aldeota, Fortaleza – CE',
   mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Av.+Santos+Dumont+779+Aldeota+Fortaleza',
-  mapsEmbed:
-    'https://www.google.com/maps?q=Av.+Santos+Dumont,+779+-+Aldeota,+Fortaleza+-+CE&output=embed',
   email: 'contato@meridionalcenter.com.br',
   phones: [
     { label: '(85) 3252-4441', href: 'tel:+558532524441' },
     { label: '(85) 99712-8393', href: 'tel:+5585997128393' },
   ],
   whatsappNumber: '558599728393',
+  // TODO: confirmar com o cliente os perfis reais (hoje apontam para a home das redes)
   social: {
     instagram: 'https://www.instagram.com/',
     facebook: 'https://www.facebook.com/',
