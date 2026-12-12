@@ -11,7 +11,7 @@ export default function Footer() {
     <footer className={styles.footer}>
       <div className={`container ${styles.top}`}>
         <div className={styles.brand}>
-          <Logo />
+          <Logo size="lg" />
           <p>{company.tagline}</p>
         </div>
 
