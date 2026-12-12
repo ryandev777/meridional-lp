@@ -18,7 +18,7 @@ export default function ValueProposition() {
   return (
     <section id="diferenciais" className={styles.section} aria-labelledby="diferenciais-title">
       <div ref={photoRef} className={styles.photo} data-running={photoActive} aria-hidden="true">
-        <RoomImage room={brilhante} className={styles.photoImg} />
+        <RoomImage room={brilhante} className={styles.photoImg} sizes="(max-width: 899px) 100vw, 46vw" />
         <span className={styles.fade} />
       </div>
 

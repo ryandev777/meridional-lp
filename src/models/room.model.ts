@@ -1,4 +1,4 @@
-import { imageUrl } from '@/services/assets.service'
+import { roomPhoto } from '@/services/assets.service'
 
 export type GemId =
   | 'turquesa'
@@ -19,7 +19,10 @@ export interface Room {
   bestFor: string
   /** Cor da pedra que dá nome à sala — usada como marcação visual */
   gem: string
+  /** foto em tamanho de web (até 1600px) */
   image: string
+  /** versões 800px e 1600px para o atributo srcset */
+  srcSet: string
 }
 
 export const rooms: Room[] = [
@@ -31,7 +34,7 @@ export const rooms: Room[] = [
       'Ambiente compacto e reservado, ideal para reuniões executivas e encontros em pequenos grupos.',
     bestFor: 'Reuniões executivas',
     gem: '#1fb5ad',
-    image: imageUrl('Salao turquesa.png'),
+    ...roomPhoto('turquesa'),
   },
   {
     id: 'rubi',
@@ -40,7 +43,7 @@ export const rooms: Room[] = [
     description: 'Ambiente aconchegante e funcional, indicado para reuniões e treinamentos em grupo.',
     bestFor: 'Treinamentos em grupo',
     gem: '#c8143c',
-    image: imageUrl('Salao rubi.png'),
+    ...roomPhoto('rubi'),
   },
   {
     id: 'esmeralda-1',
@@ -49,7 +52,7 @@ export const rooms: Room[] = [
     description: 'Espaço climatizado e bem estruturado, perfeito para workshops e treinamentos práticos.',
     bestFor: 'Workshops práticos',
     gem: '#1f9d6b',
-    image: imageUrl('esmeralda1.jpeg'),
+    ...roomPhoto('esmeralda-1'),
   },
   {
     id: 'safira',
@@ -59,7 +62,7 @@ export const rooms: Room[] = [
       'Ambiente versátil e confortável, preparado para palestras, capacitações e reuniões ampliadas.',
     bestFor: 'Palestras e capacitações',
     gem: '#2f5fd0',
-    image: imageUrl('salasafira.jpg'),
+    ...roomPhoto('safira'),
   },
   {
     id: 'esmeralda-2',
@@ -68,7 +71,7 @@ export const rooms: Room[] = [
     description: 'Espaço amplo e flexível, ideal para treinamentos e workshops de médio porte.',
     bestFor: 'Treinamentos de médio porte',
     gem: '#168a5c',
-    image: imageUrl('esmeralda2.jpeg'),
+    ...roomPhoto('esmeralda-2'),
   },
   {
     id: 'topazio',
@@ -77,7 +80,7 @@ export const rooms: Room[] = [
     description: 'Ambiente prático e bem equipado, ótimo para palestras e treinamentos corporativos.',
     bestFor: 'Palestras corporativas',
     gem: '#e8a33d',
-    image: imageUrl('salatopazio.jpg'),
+    ...roomPhoto('topazio'),
   },
   {
     id: 'diamante',
@@ -87,7 +90,7 @@ export const rooms: Room[] = [
       'Espaço amplo e bem estruturado, perfeito para palestras, seminários e convenções de médio porte.',
     bestFor: 'Seminários e convenções',
     gem: '#b9c6d6',
-    image: imageUrl('Salao diamante.png'),
+    ...roomPhoto('diamante'),
   },
   {
     id: 'brilhante',
@@ -96,7 +99,7 @@ export const rooms: Room[] = [
     description: 'Nossa maior sala, ideal para grandes convenções, lançamentos e eventos corporativos.',
     bestFor: 'Grandes convenções e lançamentos',
     gem: '#eef2f7',
-    image: imageUrl('salabrilhante.jpeg'),
+    ...roomPhoto('brilhante'),
   },
 ]
 

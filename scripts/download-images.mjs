@@ -1,5 +1,5 @@
 // Baixa as fotos das salas do site atual para public/imgs.
-// Uso: npm run images  →  depois crie .env com VITE_IMAGE_BASE=/imgs
+// Uso: npm run images  →  depois npm run images:optimize (gera as versões de web em public/imgs/salas)
 import { mkdir, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
 

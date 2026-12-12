@@ -79,7 +79,7 @@ export default function RoomShowcase() {
                   style={{ ['--gem' as string]: r.gem }}
                 >
                   <WindowFrame title={`meridional · ${r.name}`} className={styles.frame}>
-                    <RoomImage room={r} className={styles.photo} />
+                    <RoomImage room={r} className={styles.photo} sizes="(max-width: 899px) 90vw, 66vw" />
                     <span className={styles.shade} aria-hidden="true" />
                     <span className={styles.vertical} aria-hidden="true">
                       {r.name.replace('Sala ', '')}

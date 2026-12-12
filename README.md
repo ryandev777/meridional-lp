@@ -6,13 +6,18 @@ Vite + React 19 + TypeScript, animações com [Motion](https://motion.dev) e íc
 
 ```bash
 npm install
-npm run images   # baixa as fotos das salas para public/imgs (opcional)
 npm run dev
 ```
 
-Depois de `npm run images`, copie `.env.example` para `.env` e descomente
-`VITE_IMAGE_BASE=/imgs` para servir as fotos localmente. Sem isso, as fotos
-são carregadas direto de meridionalcenter.com.br.
+As fotos das salas ficam em `public/imgs/salas`, já em tamanho de web (800px e 1600px, ~1,6 MB
+no total). Para trocar ou adicionar fotos:
+
+```bash
+npm run images            # baixa as originais (algumas com 6016×4012 px / 17 MB) para public/imgs
+npm run images:optimize   # gera public/imgs/salas/<id>-800.jpg e <id>-1600.jpg (Windows/PowerShell)
+```
+
+Não use as originais na página: decodificadas, cada uma ocupa ~96 MB e a rolagem trava.
 
 ## Estrutura (MVC)
 

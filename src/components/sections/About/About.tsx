@@ -27,10 +27,10 @@ export default function About() {
       <div className={`container ${styles.grid}`}>
         <div ref={ref} className={styles.media}>
           <motion.div className={styles.back} style={{ y: backY }}>
-            <RoomImage room={diamante} />
+            <RoomImage room={diamante} sizes="(max-width: 899px) 90vw, 40vw" />
           </motion.div>
           <motion.div className={styles.front} style={{ y: frontY }}>
-            <RoomImage room={safira} />
+            <RoomImage room={safira} sizes="(max-width: 899px) 60vw, 25vw" />
           </motion.div>
           <motion.div className={styles.seal} style={{ y: sealY }}>
             <RotatingSeal />

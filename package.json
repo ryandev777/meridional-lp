@@ -9,6 +9,7 @@
     "lint": "oxlint",
     "preview": "vite preview",
     "images": "node scripts/download-images.mjs",
+    "images:optimize": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/optimize-images.ps1",
     "typecheck": "tsc -b"
   },
   "dependencies": {
