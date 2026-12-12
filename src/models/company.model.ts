@@ -20,11 +20,14 @@ export const company = {
 
 export const navLinks = [
   { label: 'Salas', href: '#salas' },
-  { label: 'Estrutura', href: '#estrutura' },
   { label: 'Sobre', href: '#sobre' },
-  { label: 'Depoimentos', href: '#depoimentos' },
+  { label: 'Eventos', href: '#eventos' },
+  { label: 'Estrutura', href: '#estrutura' },
   { label: 'Contato', href: '#contato' },
 ] as const
+
+/** ids das seções observadas pelo scroll spy do header */
+export const navSectionIds = navLinks.map((l) => l.href.slice(1))
 
 export const eventTypes = ['Treinamento', 'Corporativo', 'Palestra', 'Workshop', 'Convenção'] as const
 export type EventType = (typeof eventTypes)[number]

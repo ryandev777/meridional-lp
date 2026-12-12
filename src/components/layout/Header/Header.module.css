@@ -38,26 +38,20 @@
   transition: color 0.2s;
 }
 
-.nav a::after {
-  content: '';
+.nav a:hover,
+.nav a.active {
+  color: var(--white);
+}
+
+/* sublinhado que desliza entre os links (layoutId) */
+.underline {
   position: absolute;
   left: 0;
   right: 0;
   bottom: 0;
   height: 2px;
   background: var(--red);
-  transform: scaleX(0);
-  transform-origin: right;
-  transition: transform 0.3s var(--ease-out);
-}
-
-.nav a:hover {
-  color: var(--white);
-}
-
-.nav a:hover::after {
-  transform: scaleX(1);
-  transform-origin: left;
+  border-radius: 2px;
 }
 
 .actions {

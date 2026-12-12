@@ -1,8 +1,9 @@
 import { AnimatePresence, motion, useScroll, useSpring } from 'motion/react'
 import { Menu, X } from 'lucide-react'
 import { useEffect, useState } from 'react'
-import { company, navLinks } from '@/models/company.model'
+import { company, navLinks, navSectionIds } from '@/models/company.model'
 import { useScrolled } from '@/controllers/useScrolled'
+import { useActiveSection } from '@/controllers/useActiveSection'
 import { defaultWhatsappMessage, whatsappLink } from '@/services/whatsapp.service'
 import { WhatsAppIcon } from '@/components/icons/BrandIcons'
 import Logo from '@/components/ui/Logo/Logo'
@@ -11,6 +12,7 @@ import styles from './Header.module.css'
 
 export default function Header() {
   const scrolled = useScrolled()
+  const active = useActiveSection(navSectionIds)
   const [open, setOpen] = useState(false)
   const { scrollYProgress } = useScroll()
   const progress = useSpring(scrollYProgress, { stiffness: 200, damping: 30, restDelta: 0.001 })
@@ -28,20 +30,33 @@ export default function Header() {
         <Logo />
 
         <nav className={styles.nav} aria-label="Principal">
-          {navLinks.map((l) => (
-            <a key={l.href} href={l.href}>
-              {l.label}
-            </a>
-          ))}
+          {navLinks.map((l) => {
+            const isActive = active === l.href.slice(1)
+            return (
+              <a
+                key={l.href}
+                href={l.href}
+                className={isActive ? styles.active : undefined}
+                aria-current={isActive ? 'location' : undefined}
+              >
+                {l.label}
+                {isActive && (
+                  <motion.span
+                    layoutId="nav-underline"
+                    className={styles.underline}
+                    transition={{ type: 'spring', stiffness: 420, damping: 36 }}
+                  />
+                )}
+              </a>
+            )
+          })}
         </nav>
 
         <div className={styles.actions}>
           <a className={styles.phone} href={company.phones[1].href}>
             {company.phones[1].label}
           </a>
-          <Button href={whatsappLink(defaultWhatsappMessage)} icon={<WhatsAppIcon size={17} />}>
-            Fale no WhatsApp
-          </Button>
+          <Button href="#proposta">Pedir proposta</Button>
         </div>
 
         <button
@@ -82,6 +97,9 @@ export default function Header() {
               ))}
             </nav>
             <div className={styles.mobileFoot}>
+              <Button href="#proposta" size="lg" block onClick={() => setOpen(false)}>
+                Pedir proposta
+              </Button>
               <Button
                 href={whatsappLink(defaultWhatsappMessage)}
                 variant="whatsapp"
