@@ -6,6 +6,7 @@ import About from '@/components/sections/About/About'
 import ValueProposition from '@/components/sections/ValueProposition/ValueProposition'
 import EventFormats from '@/components/sections/EventFormats/EventFormats'
 import Structure from '@/components/sections/Structure/Structure'
+import Challenges from '@/components/sections/Challenges/Challenges'
 import Contact from '@/components/sections/Contact/Contact'
 import WhatsAppFab from '@/components/ui/WhatsAppFab/WhatsAppFab'
 
@@ -23,6 +24,7 @@ export default function Home() {
         <ValueProposition />
         <EventFormats />
         <Structure />
+        <Challenges />
         <Contact />
       </main>
       <Footer />

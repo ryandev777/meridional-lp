@@ -1,0 +1,340 @@
+.section {
+  padding-block: var(--section-y);
+  background: var(--white);
+  border-top: 1px solid var(--line);
+}
+
+.title {
+  font-size: var(--fs-2xl);
+  color: var(--navy);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  gap: 2rem clamp(2rem, 4vw, 4rem);
+  margin-top: clamp(2.5rem, 5vw, 4rem);
+  align-items: start;
+}
+
+/* ---------- Lista de sinais ---------- */
+
+.list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--line);
+}
+
+.item {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 1rem;
+  width: 100%;
+  padding: 1.25rem 0.75rem 1.35rem;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  background: none;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.25s;
+}
+
+.item:hover {
+  background: var(--paper);
+}
+
+.itemIcon {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  color: var(--navy);
+  transition:
+    background-color 0.3s,
+    color 0.3s,
+    border-color 0.3s;
+}
+
+.itemBody {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.itemKicker {
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.itemTitle {
+  font-stretch: 75%;
+  font-weight: 750;
+  font-size: 1.35rem;
+  line-height: 1.1;
+  color: var(--navy);
+}
+
+.itemText {
+  display: none;
+  margin-top: 0.3rem;
+  font-size: var(--fs-sm);
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.itemArrow {
+  margin-top: 0.6rem;
+  color: var(--muted);
+  transition:
+    transform 0.3s var(--ease-out),
+    color 0.3s;
+}
+
+.item:hover .itemArrow {
+  transform: translateX(4px);
+}
+
+.itemActive {
+  background: var(--paper);
+}
+
+.itemActive .itemIcon {
+  border-color: var(--red);
+  background: var(--red);
+  color: var(--white);
+}
+
+.itemActive .itemKicker {
+  color: var(--red-dark);
+}
+
+.itemActive .itemText {
+  display: block;
+}
+
+.itemActive .itemArrow {
+  color: var(--red);
+  transform: translateX(4px);
+}
+
+.itemProgress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+}
+
+.itemProgress span {
+  display: block;
+  height: 100%;
+  background: var(--red);
+  transform-origin: left;
+}
+
+.pause {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 1rem;
+  padding: 0.5rem 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: none;
+  color: var(--ink);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.pause:hover {
+  border-color: var(--navy);
+}
+
+/* ---------- Painel navy ---------- */
+
+.panel {
+  position: sticky;
+  top: calc(var(--header-h) + 1.5rem);
+  min-height: 460px;
+  padding: clamp(1.75rem, 3.5vw, 2.75rem);
+  border-radius: var(--radius);
+  background:
+    radial-gradient(120% 80% at 100% 0%, rgba(226, 34, 43, 0.16), transparent 55%),
+    var(--navy);
+  color: var(--white);
+  overflow: hidden;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.35rem 0.75rem;
+  border: 1px solid rgba(226, 34, 43, 0.5);
+  border-radius: 999px;
+  background: rgba(226, 34, 43, 0.12);
+  color: var(--red-on-dark);
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.panelTitle {
+  margin-top: 1.25rem;
+  font-size: var(--fs-xl);
+}
+
+.panelText {
+  max-width: 34rem;
+  margin-top: 0.9rem;
+  color: var(--muted-on-dark);
+}
+
+.flow {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+  margin: 2rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.flow li {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding: 1rem;
+  border: 1px solid var(--line-dark);
+  border-radius: var(--radius-sm);
+  background: rgba(255, 255, 255, 0.03);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.flowNum {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--red);
+  font-size: 0.8rem;
+  font-weight: 800;
+}
+
+/* seta entre as etapas, "andando" para a direita */
+.flowArrow {
+  position: absolute;
+  top: 50%;
+  right: -1.25rem;
+  display: grid;
+  place-items: center;
+  translate: 0 -50%;
+  color: var(--red-on-dark);
+  animation: nudge 1.4s ease-in-out infinite;
+}
+
+@keyframes nudge {
+  0%,
+  100% {
+    transform: translateX(-3px);
+    opacity: 0.5;
+  }
+  50% {
+    transform: translateX(3px);
+    opacity: 1;
+  }
+}
+
+.recommend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1rem;
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--line-dark);
+}
+
+.recommendLabel {
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted-on-dark);
+}
+
+.recommendRoom {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-height: 42px;
+  padding: 0.45rem 1rem;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--white);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color 0.2s,
+    color 0.2s;
+}
+
+.recommendRoom:hover {
+  background: var(--white);
+  color: var(--navy);
+}
+
+.gem {
+  width: 9px;
+  height: 9px;
+  background: var(--gem);
+  rotate: 45deg;
+  border-radius: 2px;
+}
+
+@media (max-width: 899px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+  .panel {
+    position: relative;
+    top: auto;
+    min-height: 0;
+  }
+}
+
+@media (max-width: 560px) {
+  .flow {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+  .flowArrow {
+    top: auto;
+    bottom: -1.05rem;
+    right: auto;
+    left: 1.6rem;
+    translate: 0 0;
+    rotate: 90deg;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flowArrow {
+    animation: none;
+  }
+}
