@@ -1,0 +1,144 @@
+.diagram {
+  position: relative;
+  aspect-ratio: 600 / 380;
+}
+
+.svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.link {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.14);
+  stroke-width: 1.5;
+  stroke-dasharray: 3 5;
+  transition: stroke 0.4s;
+}
+
+.linkOn {
+  stroke: rgba(226, 34, 43, 0.75);
+  stroke-dasharray: none;
+}
+
+.dot {
+  fill: var(--white);
+  filter: drop-shadow(0 0 6px #ff4a52) drop-shadow(0 0 2px #fff);
+}
+
+/* Anéis pulsando em volta da sala */
+.pulse {
+  fill: none;
+  stroke: var(--red);
+  stroke-width: 1.5;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pulse 2.4s ease-out infinite;
+}
+
+.pulseB {
+  animation-delay: 1.2s;
+}
+
+.diagram[data-running='false'] .pulse {
+  animation-play-state: paused;
+}
+
+@keyframes pulse {
+  from {
+    transform: scale(1);
+    opacity: 0.8;
+  }
+  to {
+    transform: scale(2.6);
+    opacity: 0;
+  }
+}
+
+.center {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 2px;
+  width: 17%;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: var(--red);
+  color: var(--white);
+  box-shadow: 0 0 30px rgba(226, 34, 43, 0.55);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.node {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+  translate: -50% -50%;
+  color: rgba(255, 255, 255, 0.45);
+  transition: color 0.4s;
+}
+
+.nodeIcon {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 50%;
+  background: var(--navy-3);
+  transition:
+    background-color 0.4s,
+    border-color 0.4s,
+    box-shadow 0.4s;
+}
+
+.nodeLabel {
+  font-size: 0.78rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.lit {
+  color: var(--white);
+}
+
+.lit .nodeIcon {
+  border-color: var(--red);
+  background: var(--red);
+  box-shadow: 0 0 0 6px rgba(226, 34, 43, 0.18);
+}
+
+@media (max-width: 520px) {
+  .nodeIcon {
+    width: 32px;
+    height: 32px;
+  }
+  .nodeIcon svg {
+    width: 15px;
+    height: 15px;
+  }
+  .nodeLabel {
+    font-size: 0.66rem;
+  }
+  .center {
+    font-size: 0.55rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pulse {
+    animation: none;
+    opacity: 0;
+  }
+}
