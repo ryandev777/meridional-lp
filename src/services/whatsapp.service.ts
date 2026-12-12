@@ -23,3 +23,9 @@ export function isValidPhone(masked: string): boolean {
   const d = masked.replace(/\D/g, '')
   return d.length === 10 || d.length === 11
 }
+
+/** Mensagem pronta para pedir proposta de uma sala específica */
+export function roomProposalMessage(room: { name: string; capacity: number }, guests?: number): string {
+  const base = `Olá! Vim pelo site e gostaria de uma proposta para a ${room.name} (até ${room.capacity} pessoas).`
+  return guests ? `${base} Meu evento terá cerca de ${guests} convidados.` : base
+}

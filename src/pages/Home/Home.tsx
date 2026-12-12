@@ -1,8 +1,7 @@
 import Header from '@/components/layout/Header/Header'
 import Footer from '@/components/layout/Footer/Footer'
 import Hero from '@/components/sections/Hero/Hero'
-import EventMarquee from '@/components/sections/EventMarquee/EventMarquee'
-import RoomFinder from '@/components/sections/RoomFinder/RoomFinder'
+import RoomShowcase from '@/components/sections/RoomShowcase/RoomShowcase'
 import Features from '@/components/sections/Features/Features'
 import About from '@/components/sections/About/About'
 import Testimonials from '@/components/sections/Testimonials/Testimonials'
@@ -18,8 +17,7 @@ export default function Home() {
       <Header />
       <main id="conteudo">
         <Hero />
-        <EventMarquee />
-        <RoomFinder />
+        <RoomShowcase />
         <Features />
         <About />
         <Testimonials />

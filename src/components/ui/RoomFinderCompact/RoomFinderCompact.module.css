@@ -1,0 +1,203 @@
+.finder {
+  padding: clamp(1.25rem, 3vw, 2rem) clamp(1.25rem, 3vw, 2.25rem);
+  border: 1px solid var(--line-dark);
+  border-radius: var(--radius);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 2rem;
+}
+
+.question {
+  font-size: var(--fs-md);
+  color: var(--muted-on-dark);
+}
+
+.question strong {
+  color: var(--white);
+  font-weight: 600;
+}
+
+.readout {
+  color: var(--muted-on-dark);
+}
+
+.count {
+  font-stretch: 62%;
+  font-weight: 800;
+  font-size: 2.4rem;
+  line-height: 1;
+  color: var(--white);
+  font-variant-numeric: tabular-nums;
+}
+
+.roomName {
+  font-weight: 700;
+  color: var(--white);
+  text-decoration: underline;
+  text-decoration-color: var(--gem);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
+.row {
+  display: flex;
+  align-items: flex-start;
+  gap: 2rem;
+  margin-top: 1rem;
+}
+
+.slider {
+  --thumb: 26px;
+  position: relative;
+  flex: 1;
+  min-width: 0;
+}
+
+.slider input {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: var(--thumb);
+  margin: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.slider input::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 4px;
+  background: linear-gradient(
+    90deg,
+    var(--red) 0 calc(var(--thumb) / 2 + (100% - var(--thumb)) * var(--pos)),
+    rgba(255, 255, 255, 0.14) 0
+  );
+}
+
+.slider input::-moz-range-track {
+  height: 4px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.slider input::-moz-range-progress {
+  height: 4px;
+  border-radius: 4px;
+  background: var(--red);
+}
+
+.slider input::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: var(--thumb);
+  height: var(--thumb);
+  margin-top: calc((4px - var(--thumb)) / 2);
+  border-radius: 50%;
+  background: var(--white);
+  border: 6px solid var(--red);
+  transition: box-shadow 0.25s var(--ease-out);
+}
+
+.slider input::-moz-range-thumb {
+  width: calc(var(--thumb) - 12px);
+  height: calc(var(--thumb) - 12px);
+  border-radius: 50%;
+  background: var(--white);
+  border: 6px solid var(--red);
+}
+
+.slider input:focus-visible {
+  outline: none;
+}
+
+.slider input:hover::-webkit-slider-thumb,
+.slider input:focus-visible::-webkit-slider-thumb {
+  box-shadow: 0 0 0 10px rgba(226, 34, 43, 0.25);
+}
+
+.ruler {
+  position: relative;
+  height: 40px;
+  margin-inline: calc(var(--thumb) / 2);
+}
+
+.mark {
+  position: absolute;
+  top: 6px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  padding: 4px;
+  transform: translateX(-50%);
+  border: 0;
+  background: none;
+  color: var(--muted-on-dark);
+  cursor: pointer;
+  font-size: var(--fs-xs);
+  font-variant-numeric: tabular-nums;
+}
+
+.mark:hover,
+.markActive {
+  color: var(--white);
+}
+
+.gem {
+  width: 10px;
+  height: 10px;
+  background: var(--gem);
+  transform: rotate(45deg);
+  border-radius: 2px;
+  transition: transform 0.3s var(--ease-out);
+}
+
+.markActive .gem {
+  transform: rotate(45deg) scale(1.4);
+}
+
+.markLabel {
+  line-height: 1;
+}
+
+.show {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex: none;
+  min-height: 46px;
+  padding: 0.6rem 1.1rem;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--white);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color 0.2s,
+    color 0.2s;
+}
+
+.show:hover {
+  background: var(--white);
+  color: var(--navy);
+}
+
+@media (max-width: 640px) {
+  .row {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  .show {
+    width: 100%;
+    justify-content: center;
+  }
+  .markLabel {
+    display: none;
+  }
+}
