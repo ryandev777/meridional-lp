@@ -14,6 +14,12 @@ const MARK_URL = '/brand/meridional-mark.svg'
 /** Largura do objeto na cena, em unidades do three */
 const WORLD_WIDTH = 4.4
 const DEG = Math.PI / 180
+/** Camadas em Z: a estrela flutua à frente do nome, e a perspectiva separa os dois ao girar */
+const STAR_Z = 0.28
+const WORD_Z = -0.12
+/** Pose de repouso levemente de lado, para a espessura aparecer mesmo parado */
+const REST_X = 4 * DEG
+const REST_Y = -16 * DEG
 
 /* ---------- Geometria ---------- */
 
@@ -59,11 +65,12 @@ function buildMark(data: SVGResult): Mark {
   const pieces: Piece[] = parsed
     .filter((p) => p.shapes.length)
     .map(({ shapes, accent }) => {
+      // grupo 0 da geometria = frente/fundo, grupo 1 = lateral e bisel (ganham outro material)
       const geometry = new THREE.ExtrudeGeometry(shapes, {
-        depth: w * 0.35,
+        depth: w * (accent ? 2.6 : 1.8),
         bevelEnabled: true,
-        bevelThickness: w * 0.14,
-        bevelSize: w * 0.09,
+        bevelThickness: w * 0.22,
+        bevelSize: w * 0.12,
         bevelSegments: 8,
         curveSegments: 10,
       })
@@ -87,7 +94,7 @@ function buildMark(data: SVGResult): Mark {
   const glow = new THREE.Vector3((ac.x - center.x) * scale, -(ac.y - center.y) * scale, 0)
   const glowSize = ref.getSize(new THREE.Vector3()).x * scale
 
-  return { pieces, scale, center, glow, glowSize, frontZ: (box.max.z - center.z) * scale }
+  return { pieces, scale, center, glow, glowSize, frontZ: (box.max.z - center.z) * scale + STAR_Z }
 }
 
 /* ---------- Textura do brilho (gerada em canvas) ---------- */
@@ -199,15 +206,16 @@ function Scene({ tilt, reduce, delay, onReady }: SceneProps) {
       }
     }
 
-    // 2. Idle: rotação Y oscilando ±12°
-    const idle = reduce ? 0 : Math.sin(c.t * 0.45) * 12 * DEG * enter
+    // 2. Idle: rotação Y oscilando ±18° em volta da pose de repouso
+    const idle = reduce ? 0 : Math.sin(c.t * 0.45) * 18 * DEG * enter
 
     // 3. Mouse, amortecido
-    c.tiltX = THREE.MathUtils.damp(c.tiltX, tilt.current.x, 4, dt)
+    // no eixo X inclina menos: a estrela (à frente) desceria sobre o nome
+    c.tiltX = THREE.MathUtils.damp(c.tiltX, tilt.current.x * 0.6, 4, dt)
     c.tiltY = THREE.MathUtils.damp(c.tiltY, tilt.current.y, 4, dt)
 
-    g.rotation.y = -60 * DEG * (1 - enter) + idle + c.tiltY
-    g.rotation.x = c.tiltX
+    g.rotation.y = REST_Y - 60 * DEG * (1 - enter) + idle + c.tiltY
+    g.rotation.x = REST_X + c.tiltX
 
     // 4. Reflexo: a spot varre a superfície a cada ~7s e volta para o lugar
     if (spot.current) {
@@ -237,44 +245,86 @@ function Scene({ tilt, reduce, delay, onReady }: SceneProps) {
 
       <Float enabled={!reduce} speed={1.3} rotationIntensity={0} floatIntensity={0.6} floatingRange={[-0.06, 0.06]}>
         <group ref={group}>
-          {/* SVG → mundo: centraliza, normaliza e inverte o Y */}
-          <group scale={[scale, -scale, scale]} position={[-center.x * scale, center.y * scale, -center.z * scale]}>
-            {pieces.map((p, i) => (
-              <mesh key={i} geometry={p.geometry}>
+          {pieces.map((p, i) => (
+            // cada peça na sua camada de profundidade
+            <group key={i} position-z={p.accent ? STAR_Z : WORD_Z}>
+              {/* SVG → mundo: centraliza, normaliza e inverte o Y */}
+              <mesh
+                geometry={p.geometry}
+                scale={[scale, -scale, scale]}
+                position={[-center.x * scale, center.y * scale, -center.z * scale]}
+              >
                 {p.accent ? (
-                  <meshPhysicalMaterial
-                    ref={(m) => {
-                      materialRefs.current[i] = m
-                    }}
-                    color="#b5111a"
-                    emissive="#e2222b"
-                    emissiveIntensity={0.2}
-                    // sem ACES: ele lava os realces do vermelho para salmão
-                    toneMapped={false}
-                    metalness={0}
-                    roughness={0.22}
-                    specularIntensity={0.4}
-                    clearcoat={0.6}
-                    clearcoatRoughness={0.08}
-                    envMapIntensity={0.12}
-                    transparent
-                  />
+                  <>
+                    <meshPhysicalMaterial
+                      attach="material-0"
+                      ref={(m) => {
+                        materialRefs.current[i * 2] = m
+                      }}
+                      color="#b5111a"
+                      emissive="#e2222b"
+                      emissiveIntensity={0.2}
+                      // sem ACES: ele lava os realces do vermelho para salmão
+                      toneMapped={false}
+                      metalness={0}
+                      roughness={0.22}
+                      specularIntensity={0.4}
+                      clearcoat={0.6}
+                      clearcoatRoughness={0.08}
+                      envMapIntensity={0.12}
+                      transparent
+                    />
+                    {/* lateral: vermelho fundo, para a espessura ler como volume */}
+                    <meshPhysicalMaterial
+                      attach="material-1"
+                      ref={(m) => {
+                        materialRefs.current[i * 2 + 1] = m
+                      }}
+                      color="#5e070c"
+                      emissive="#8a0d14"
+                      emissiveIntensity={0.15}
+                      toneMapped={false}
+                      metalness={0}
+                      roughness={0.45}
+                      specularIntensity={0.35}
+                      clearcoat={0.15}
+                      clearcoatRoughness={0.3}
+                      envMapIntensity={0.08}
+                      transparent
+                    />
+                  </>
                 ) : (
-                  <meshPhysicalMaterial
-                    ref={(m) => {
-                      materialRefs.current[i] = m
-                    }}
-                    color="#f2f4f9"
-                    metalness={0.2}
-                    roughness={0.25}
-                    clearcoat={1}
-                    clearcoatRoughness={0.1}
-                    transparent
-                  />
+                  <>
+                    <meshPhysicalMaterial
+                      attach="material-0"
+                      ref={(m) => {
+                        materialRefs.current[i * 2] = m
+                      }}
+                      color="#f2f4f9"
+                      metalness={0.2}
+                      roughness={0.25}
+                      clearcoat={1}
+                      clearcoatRoughness={0.1}
+                      transparent
+                    />
+                    {/* lateral: prata mais escura */}
+                    <meshPhysicalMaterial
+                      attach="material-1"
+                      ref={(m) => {
+                        materialRefs.current[i * 2 + 1] = m
+                      }}
+                      color="#7c8597"
+                      metalness={0.55}
+                      roughness={0.3}
+                      clearcoat={1}
+                      clearcoatRoughness={0.12}
+                      transparent
+                    />
+                  </>
                 )}
               </mesh>
-            ))}
-          </group>
+            </group>
+          ))}
           <sprite ref={glow} position={[mark.glow.x, mark.glow.y, mark.frontZ + 0.05]}>
             <spriteMaterial
               map={glowTexture}
@@ -321,7 +371,7 @@ export default function Logo3D({ areaRef, delay = 0, className }: Logo3DProps) {
         className={styles.canvas}
         dpr={[1, 2]}
         gl={{ alpha: true, antialias: true, toneMapping: THREE.ACESFilmicToneMapping, toneMappingExposure: 1 }}
-        camera={{ position: [0, 0, 7], fov: 32 }}
+        camera={{ position: [0, 0, 5.4], fov: 41 }}
         frameloop={reduce ? 'demand' : active ? 'always' : 'never'}
       >
         <Suspense fallback={null}>
