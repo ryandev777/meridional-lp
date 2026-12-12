@@ -69,8 +69,24 @@
 }
 
 .object {
+  position: relative;
   display: grid;
   place-items: center;
+}
+
+/* brilho vermelho suave atrás da logo */
+.object::before {
+  content: '';
+  position: absolute;
+  inset: -10% 5%;
+  background: radial-gradient(closest-side, rgba(226, 34, 43, 0.2), transparent);
+  pointer-events: none;
+}
+
+.brand {
+  position: relative;
+  width: min(100%, 420px);
+  height: auto;
 }
 
 @media (max-width: 899px) {
@@ -81,12 +97,9 @@
   .grid {
     grid-template-columns: 1fr;
   }
+  /* no mobile a logo já está no header */
   .object {
-    order: -1;
-    justify-items: start;
-  }
-  .object > div {
-    width: 180px;
+    display: none;
   }
 }
 
