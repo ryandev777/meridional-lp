@@ -1,0 +1,155 @@
+.card {
+  position: relative;
+  background: var(--white);
+  color: var(--ink);
+  border-radius: var(--radius);
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+  box-shadow:
+    0 1px 0 rgba(13, 20, 32, 0.04),
+    0 30px 60px -20px rgba(8, 13, 22, 0.55);
+}
+
+/* Fio vermelho no topo do cartão */
+.card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: clamp(1.5rem, 3vw, 2.25rem);
+  width: 48px;
+  height: 3px;
+  background: var(--red);
+}
+
+.full {
+  box-shadow: 0 30px 60px -30px rgba(8, 13, 22, 0.7);
+}
+
+.title {
+  font-size: var(--fs-lg);
+  color: var(--navy);
+}
+
+.desc {
+  margin-top: 0.5rem;
+  color: var(--muted);
+  font-size: var(--fs-sm);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin: 1.5rem 0;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  min-width: 0;
+}
+
+.wide {
+  grid-column: 1 / -1;
+}
+
+.field label {
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.optional {
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  min-height: 48px;
+  padding: 0.75rem 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--paper);
+  font-size: 0.98rem;
+  transition:
+    border-color 0.2s,
+    background-color 0.2s,
+    box-shadow 0.2s;
+}
+
+.field textarea {
+  resize: vertical;
+  min-height: 96px;
+}
+
+.field input::placeholder,
+.field textarea::placeholder {
+  color: #9aa1ab;
+}
+
+.field input:hover,
+.field select:hover,
+.field textarea:hover {
+  border-color: #cdd1d8;
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  outline: none;
+  background: var(--white);
+  border-color: var(--navy);
+  box-shadow: 0 0 0 3px rgba(13, 20, 32, 0.08);
+}
+
+.hasError input {
+  border-color: var(--red);
+  background: #fff6f6;
+}
+
+.error {
+  font-size: var(--fs-xs);
+  color: var(--red-dark);
+  overflow: hidden;
+}
+
+.note {
+  margin-top: 0.85rem;
+  font-size: var(--fs-xs);
+  color: var(--muted);
+  text-align: center;
+}
+
+.sent {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.25rem;
+  padding-block: 1rem;
+}
+
+.sentIcon {
+  color: #1f9d6b;
+  margin-bottom: 0.75rem;
+}
+
+.link {
+  margin-top: 1rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--red-dark);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+@media (max-width: 520px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}

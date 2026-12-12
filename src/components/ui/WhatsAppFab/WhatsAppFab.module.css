@@ -1,0 +1,32 @@
+.fab {
+  position: fixed;
+  right: clamp(1rem, 3vw, 1.75rem);
+  bottom: clamp(1rem, 3vw, 1.75rem);
+  z-index: 40;
+  display: inline-flex;
+  align-items: center;
+  gap: 0;
+  height: 60px;
+  padding: 0 16px;
+  border-radius: 999px;
+  background: var(--whatsapp);
+  color: #06301a;
+  text-decoration: none;
+  font-weight: 600;
+  box-shadow: 0 14px 30px -10px rgba(8, 13, 22, 0.55);
+}
+
+.label {
+  max-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  transition:
+    max-width 0.35s var(--ease-out),
+    margin 0.35s var(--ease-out);
+}
+
+.fab:hover .label,
+.fab:focus-visible .label {
+  max-width: 140px;
+  margin-left: 0.6rem;
+}

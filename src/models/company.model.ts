@@ -1,0 +1,44 @@
+export const company = {
+  name: 'Meridional Convenções Center',
+  shortName: 'Meridional',
+  tagline: 'Ambientes preparados para treinamentos, palestras, workshops e convenções corporativas.',
+  address: 'Av. Santos Dumont, 779 – Aldeota, Fortaleza – CE',
+  mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Av.+Santos+Dumont+779+Aldeota+Fortaleza',
+  mapsEmbed:
+    'https://www.google.com/maps?q=Av.+Santos+Dumont,+779+-+Aldeota,+Fortaleza+-+CE&output=embed',
+  email: 'contato@meridionalcenter.com.br',
+  phones: [
+    { label: '(85) 3252-4441', href: 'tel:+558532524441' },
+    { label: '(85) 99712-8393', href: 'tel:+5585997128393' },
+  ],
+  whatsappNumber: '558599728393',
+  social: {
+    instagram: 'https://www.instagram.com/',
+    facebook: 'https://www.facebook.com/',
+  },
+} as const
+
+export const navLinks = [
+  { label: 'Salas', href: '#salas' },
+  { label: 'Estrutura', href: '#estrutura' },
+  { label: 'Sobre', href: '#sobre' },
+  { label: 'Depoimentos', href: '#depoimentos' },
+  { label: 'Contato', href: '#contato' },
+] as const
+
+export const eventTypes = ['Treinamento', 'Corporativo', 'Palestra', 'Workshop', 'Convenção'] as const
+export type EventType = (typeof eventTypes)[number]
+
+export interface Stat {
+  value: number
+  prefix?: string
+  suffix?: string
+  label: string
+}
+
+export const stats: Stat[] = [
+  { value: 640, prefix: '+', label: 'eventos realizados por ano' },
+  { value: 25, prefix: '+', label: 'anos de mercado' },
+  { value: 8, label: 'salões multiuso' },
+  { value: 98, suffix: '%', label: 'de clientes satisfeitos' },
+]
