@@ -246,6 +246,11 @@
   animation: nudge 1.4s ease-in-out infinite;
 }
 
+/* fora da tela, com a aba oculta ou com o autoplay pausado, as setas param */
+.panel[data-running='false'] .flowArrow {
+  animation-play-state: paused;
+}
+
 @keyframes nudge {
   0%,
   100% {

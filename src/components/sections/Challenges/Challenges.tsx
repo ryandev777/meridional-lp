@@ -74,7 +74,12 @@ export default function Challenges() {
             </button>
           </div>
 
-          <div id="desafios-painel" className={styles.panel} aria-live={running ? 'off' : 'polite'}>
+          <div
+            id="desafios-painel"
+            className={styles.panel}
+            aria-live={running ? 'off' : 'polite'}
+            data-running={running}
+          >
             <AnimatePresence mode="wait" initial={false}>
               <motion.div
                 key={active.id}
