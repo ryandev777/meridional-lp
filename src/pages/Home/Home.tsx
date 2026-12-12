@@ -2,9 +2,8 @@ import Header from '@/components/layout/Header/Header'
 import Footer from '@/components/layout/Footer/Footer'
 import Hero from '@/components/sections/Hero/Hero'
 import RoomShowcase from '@/components/sections/RoomShowcase/RoomShowcase'
-import Features from '@/components/sections/Features/Features'
 import About from '@/components/sections/About/About'
-import Testimonials from '@/components/sections/Testimonials/Testimonials'
+import ValueProposition from '@/components/sections/ValueProposition/ValueProposition'
 import Contact from '@/components/sections/Contact/Contact'
 import WhatsAppFab from '@/components/ui/WhatsAppFab/WhatsAppFab'
 
@@ -18,9 +17,8 @@ export default function Home() {
       <main id="conteudo">
         <Hero />
         <RoomShowcase />
-        <Features />
         <About />
-        <Testimonials />
+        <ValueProposition />
         <Contact />
       </main>
       <Footer />

@@ -1,0 +1,147 @@
+.section {
+  position: relative;
+  padding-block: var(--section-y);
+  background: var(--navy);
+  color: var(--white);
+  overflow: hidden;
+  isolation: isolate;
+}
+
+/* Foto sangrando até a borda direita da tela */
+.photo {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: -1;
+  width: 46vw;
+  overflow: hidden;
+}
+
+.photoImg {
+  position: absolute;
+  inset: 0;
+}
+
+/* Ken Burns: zoom lento de ida e volta */
+.photoImg img {
+  animation: kenburns 22s ease-in-out infinite alternate;
+  transform-origin: 70% 40%;
+}
+
+.photo[data-running='false'] .photoImg img {
+  animation-play-state: paused;
+}
+
+.fade {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, var(--navy) 0%, rgba(13, 20, 32, 0.6) 28%, rgba(13, 20, 32, 0.1) 60%),
+    linear-gradient(0deg, rgba(13, 20, 32, 0.5), transparent 40%);
+}
+
+.inner {
+  position: relative;
+}
+
+.copy {
+  max-width: min(640px, 50vw);
+}
+
+.title {
+  font-size: var(--fs-2xl);
+}
+
+.text {
+  max-width: 32rem;
+  margin-top: 1.5rem;
+  font-size: var(--fs-md);
+  line-height: 1.55;
+  color: var(--muted-on-dark);
+}
+
+.list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2.25rem 2.5rem;
+  margin: clamp(2.5rem, 5vw, 3.5rem) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.list li {
+  position: relative;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--line-dark);
+}
+
+.num {
+  position: absolute;
+  top: 1.25rem;
+  right: 0;
+  font-stretch: 62%;
+  font-weight: 800;
+  font-size: 2rem;
+  line-height: 1;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.35);
+}
+
+.icon {
+  color: var(--red);
+}
+
+.list h3 {
+  margin-top: 0.9rem;
+  font-size: 1.4rem;
+}
+
+.list p {
+  margin-top: 0.5rem;
+  font-size: var(--fs-sm);
+  line-height: 1.55;
+  color: var(--muted-on-dark);
+}
+
+@keyframes kenburns {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.14) translate(-2%, 1%);
+  }
+}
+
+@media (max-width: 899px) {
+  .section {
+    padding-top: 0;
+  }
+
+  .copy {
+    max-width: none;
+  }
+
+  .photo {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    margin-bottom: 2.5rem;
+  }
+
+  .fade {
+    background: linear-gradient(0deg, var(--navy) 0%, transparent 55%);
+  }
+}
+
+@media (max-width: 560px) {
+  .list {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .photoImg img {
+    animation: none;
+  }
+}
