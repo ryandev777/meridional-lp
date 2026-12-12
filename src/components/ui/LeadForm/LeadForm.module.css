@@ -20,12 +20,8 @@
   background: var(--red);
 }
 
-.full {
-  box-shadow: 0 30px 60px -30px rgba(8, 13, 22, 0.7);
-}
-
 .title {
-  font-size: var(--fs-lg);
+  font-size: var(--fs-xl);
   color: var(--navy);
 }
 
@@ -38,7 +34,7 @@
 .grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 1rem;
+  gap: 1.1rem 1rem;
   margin: 1.5rem 0;
 }
 

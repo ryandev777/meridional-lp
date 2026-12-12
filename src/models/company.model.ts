@@ -34,6 +34,11 @@ export const navSectionIds = navLinks.map((l) => l.href.slice(1))
 export const eventTypes = ['Treinamento', 'Corporativo', 'Palestra', 'Workshop', 'Convenção'] as const
 export type EventType = (typeof eventTypes)[number]
 
+/** Formatos de montagem que o visitante pode preferir no pedido de proposta */
+// TODO: confirmar com o cliente se todas as salas montam em escolar e em U.
+export const roomLayouts = ['Auditório', 'Escolar', 'Em U'] as const
+export type RoomLayout = (typeof roomLayouts)[number]
+
 export interface Stat {
   value: number
   prefix?: string

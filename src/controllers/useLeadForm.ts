@@ -1,12 +1,15 @@
 import { useState, type ChangeEvent, type FormEvent } from 'react'
-import type { EventType } from '@/models/company.model'
+import type { EventType, RoomLayout } from '@/models/company.model'
 import { isValidPhone, maskPhone, openWhatsapp } from '@/services/whatsapp.service'
 
 export interface LeadFormValues {
   name: string
+  company: string
   phone: string
   eventType: EventType
   guests: string
+  /** '' = sem preferência */
+  layout: RoomLayout | ''
   date: string
   message: string
 }
@@ -17,9 +20,11 @@ export type LeadStatus = 'idle' | 'sent'
 
 const initialValues: LeadFormValues = {
   name: '',
+  company: '',
   phone: '',
   eventType: 'Treinamento',
   guests: '',
+  layout: '',
   date: '',
   message: '',
 }
@@ -36,10 +41,12 @@ function buildMessage(v: LeadFormValues): string {
     'Olá! Vim pelo site e gostaria de uma proposta.',
     '',
     `*Nome:* ${v.name.trim()}`,
+    ...(v.company.trim() ? [`*Empresa:* ${v.company.trim()}`] : []),
     `*WhatsApp:* ${v.phone}`,
     `*Tipo de evento:* ${v.eventType}`,
   ]
   if (v.guests) lines.push(`*Convidados:* ${v.guests}`)
+  if (v.layout) lines.push(`*Formato da sala:* ${v.layout}`)
   if (v.date) lines.push(`*Data prevista:* ${new Date(`${v.date}T12:00:00`).toLocaleDateString('pt-BR')}`)
   if (v.message.trim()) lines.push('', v.message.trim())
   return lines.join('\n')
