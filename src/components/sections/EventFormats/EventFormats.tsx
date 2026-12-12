@@ -3,7 +3,7 @@ import { ArrowUpRight, Check } from 'lucide-react'
 import { useRef } from 'react'
 import { eventFormats, type EventFormat } from '@/models/eventFormat.model'
 import { rooms } from '@/models/room.model'
-import { useHorizontalPin } from '@/controllers/useHorizontalPin'
+import { pinProgressFor, useHorizontalPin } from '@/controllers/useHorizontalPin'
 import { MOBILE_QUERY, useMediaQuery } from '@/controllers/useMediaQuery'
 import { requestRoom } from '@/controllers/roomRequest'
 import SeatingDiagram from '@/components/ui/SeatingDiagram/SeatingDiagram'
@@ -16,7 +16,9 @@ const total = eventFormats.length
 export default function EventFormats() {
   const ref = useRef<HTMLElement>(null)
   const pinned = !useMediaQuery(MOBILE_QUERY)
-  const { x, progress, index } = useHorizontalPin(ref, total)
+  const { x, position, index } = useHorizontalPin(ref, total)
+  // a barra anda junto com a trilha: para nas pausas e chega a 100% no último painel
+  const bar = useTransform(position, [0, total - 1], [0, 1])
 
   /** Foco por teclado num painel fora da tela: rola a página até ele ficar visível */
   const revealPanel = (i: number) => {
@@ -24,7 +26,8 @@ export default function EventFormats() {
     if (!pinned || !el) return
     const top = el.getBoundingClientRect().top + window.scrollY
     const travel = el.offsetHeight - window.innerHeight
-    window.scrollTo({ top: top + (travel * i) / (total - 1), behavior: 'instant' })
+    // vai para o meio da pausa do painel, onde ele está parado e inteiro
+    window.scrollTo({ top: top + travel * pinProgressFor(i, total), behavior: 'instant' })
   }
 
   return (
@@ -50,7 +53,7 @@ export default function EventFormats() {
               format={f}
               index={i}
               pinnedActive={pinned ? index === i : undefined}
-              progress={progress}
+              position={position}
               pinned={pinned}
               onFocus={() => revealPanel(i)}
             />
@@ -64,7 +67,7 @@ export default function EventFormats() {
               {pad(index + 1)} / {pad(total)}
             </strong>
             <span className={styles.indicatorBar}>
-              <motion.span style={{ scaleX: progress }} />
+              <motion.span style={{ scaleX: bar }} />
             </span>
           </div>
         )}
@@ -78,20 +81,19 @@ interface FormatPanelProps {
   index: number
   /** Ativo pelo scroll horizontal (desktop); no mobile, decide pela visibilidade */
   pinnedActive?: boolean
-  progress: MotionValue<number>
+  /** posição contínua da trilha, em painéis (0 a total-1) */
+  position: MotionValue<number>
   pinned: boolean
   onFocus: () => void
 }
 
-function FormatPanel({ format, index, pinnedActive, progress, pinned, onFocus }: FormatPanelProps) {
+function FormatPanel({ format, index, pinnedActive, position, pinned, onFocus }: FormatPanelProps) {
   const ref = useRef<HTMLElement>(null)
   const inView = useInView(ref, { amount: 0.45 })
   const active = pinnedActive ?? inView
 
-  // a palavra gigante anda mais devagar que o painel (parallax)
-  const step = 1 / (total - 1)
-  const center = index * step
-  const wordX = useTransform(progress, [center - step, center + step], ['30%', '-30%'])
+  // a palavra gigante anda mais devagar que o painel (parallax) e também para na pausa
+  const wordX = useTransform(position, [index - 1, index + 1], ['30%', '-30%'])
   const titleId = `formato-${format.id}`
 
   return (

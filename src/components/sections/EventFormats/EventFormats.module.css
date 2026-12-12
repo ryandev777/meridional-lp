@@ -6,8 +6,9 @@
 
 /* ---------- Desktop: pinado ---------- */
 
+/* ~3500px de scroll: 5 trechos com pausa de 70% em cada painel (ver useHorizontalPin) */
 .pinned {
-  height: calc(var(--n) * 100vh);
+  height: 3500px;
 }
 
 .pinned .sticky {
